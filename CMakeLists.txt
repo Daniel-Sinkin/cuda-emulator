@@ -1,17 +1,17 @@
 cmake_minimum_required(VERSION 3.20)
 
 if(APPLE AND NOT DEFINED CMAKE_C_COMPILER AND NOT DEFINED CMAKE_CXX_COMPILER)
-    foreach(DANS_TEMPLATE_LLVM_PREFIX IN ITEMS /opt/homebrew/opt/llvm /usr/local/opt/llvm)
-        if(EXISTS "${DANS_TEMPLATE_LLVM_PREFIX}/bin/clang" AND EXISTS "${DANS_TEMPLATE_LLVM_PREFIX}/bin/clang++")
-            set(CMAKE_C_COMPILER "${DANS_TEMPLATE_LLVM_PREFIX}/bin/clang" CACHE FILEPATH "C compiler" FORCE)
-            set(CMAKE_CXX_COMPILER "${DANS_TEMPLATE_LLVM_PREFIX}/bin/clang++" CACHE FILEPATH "C++ compiler" FORCE)
-            message(STATUS "Using LLVM toolchain from ${DANS_TEMPLATE_LLVM_PREFIX}")
+    foreach(DANS_CUEMU_LLVM_PREFIX IN ITEMS /opt/homebrew/opt/llvm /usr/local/opt/llvm)
+        if(EXISTS "${DANS_CUEMU_LLVM_PREFIX}/bin/clang" AND EXISTS "${DANS_CUEMU_LLVM_PREFIX}/bin/clang++")
+            set(CMAKE_C_COMPILER "${DANS_CUEMU_LLVM_PREFIX}/bin/clang" CACHE FILEPATH "C compiler" FORCE)
+            set(CMAKE_CXX_COMPILER "${DANS_CUEMU_LLVM_PREFIX}/bin/clang++" CACHE FILEPATH "C++ compiler" FORCE)
+            message(STATUS "Using LLVM toolchain from ${DANS_CUEMU_LLVM_PREFIX}")
             break()
         endif()
     endforeach()
 endif()
 
-project(dans_template LANGUAGES C CXX)
+project(dans_cuemu LANGUAGES C CXX)
 
 if(NOT CMAKE_CONFIGURATION_TYPES AND NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE RelWithDebInfo CACHE STRING "Build type" FORCE)
@@ -39,8 +39,8 @@ else()
     FetchContent_MakeAvailable(dans_core)
 endif()
 
-add_library(dans_template_warnings INTERFACE)
-target_compile_options(dans_template_warnings INTERFACE
+add_library(dans_cuemu_warnings INTERFACE)
+target_compile_options(dans_cuemu_warnings INTERFACE
     $<$<CXX_COMPILER_ID:Clang,AppleClang,GNU>:
         -Wall
         -Wextra
@@ -79,13 +79,13 @@ target_compile_options(dans_template_warnings INTERFACE
         -Wuseless-cast>
 )
 
-add_executable(dans_template
+add_executable(dans_cuemu
     app/main.cpp
 )
-target_link_libraries(dans_template PRIVATE
+target_link_libraries(dans_cuemu PRIVATE
     dans::core
-    dans_template_warnings
+    dans_cuemu_warnings
 )
-target_precompile_headers(dans_template PRIVATE
+target_precompile_headers(dans_cuemu PRIVATE
     <dans/pch.hpp>
 )

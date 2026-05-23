@@ -4,14 +4,14 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "${repo_root}"
 
-build_dir="${DANS_TEMPLATE_BUILD_DIR:-build}"
-target="dans_template"
+build_dir="${DANS_CUEMU_BUILD_DIR:-build}"
+target="dans_cuemu"
 
 if [[ ! -f "${build_dir}/CMakeCache.txt" ]]; then
     cmake -S . -B "${build_dir}"
 fi
 
-build_log="$(mktemp "${TMPDIR:-/tmp}/dans_template_build.XXXXXX")"
+build_log="$(mktemp "${TMPDIR:-/tmp}/dans_cuemu_build.XXXXXX")"
 cleanup() {
     rm -f "${build_log}"
 }
